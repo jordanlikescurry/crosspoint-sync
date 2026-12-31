@@ -9,7 +9,7 @@ let
     hash = "sha256-cEMOAAMcs+6fS5/0Vp0EaurudRd8xjBJkLWh83ew9Ys=";
   };
 
-  pnpm = pnpm_10; 
+  pnpm = pnpm_11;
 
   tauri = stdenv.mkDerivation {
     pname = "tauri-plugin-system-components";
@@ -22,8 +22,7 @@ let
       inherit (tauri) src;
       inherit pnpm;
       fetcherVersion = 4; 
-      #hash = lib.fakeHash;
-      hash = "sha256-X9HWRnlg3Dj9HfWHB0OEMQ+rmdHX1zzJG/HUYoLRFCg=";
+      hash = "sha256-WoXXYbVdz5BQ+mdFZw245MjFdB6l+JG3UrJCFCKvNgQ=";
     };
 
     nativeBuildInputs = [
@@ -49,10 +48,6 @@ let
 
     npmDeps = importNpmLock {
       npmRoot = ../app;
-      fetcherOpts = {
-        # Keep the Git source override that matches the lockfile entry.
-        # ...
-      };
     };
 
     npmConfigHook = importNpmLock.npmConfigHook;
