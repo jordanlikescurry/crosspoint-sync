@@ -4,7 +4,7 @@ with pkgs;
 let
   pnpm = pnpm_11;
 
-  tauri = stdenv.mkDerivation {
+  tauri = stdenv.mkDerivation (finalAttrs: {
     pname = "tauri-plugin-system-components";
     version = "git";
     src =  fetchFromGitHub {
@@ -15,9 +15,7 @@ let
     };
 
     pnpmDeps = fetchPnpmDeps {
-      pname = "tauri-plugin-system-components";
-      version = "git";
-      inherit (tauri) src;
+      inherit (finalAttrs) pname version src;
       inherit pnpm;
       fetcherVersion = 4; 
       hash = "sha256-WoXXYbVdz5BQ+mdFZw245MjFdB6l+JG3UrJCFCKvNgQ=";
@@ -39,7 +37,7 @@ let
       mkdir -p "$out"
       cp -r . "$out/"
     '';
-  };
+  });
   web = buildNpmPackage {
     pname = "crosspoint-sync-web";
     version = "git";
