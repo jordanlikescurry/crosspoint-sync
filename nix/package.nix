@@ -27,6 +27,7 @@ let
       pnpm
       nodejs
       pnpmConfigHook
+      git
     ];
 
     buildPhase = ''
