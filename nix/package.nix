@@ -2,19 +2,17 @@
 
 with pkgs;
 let
-  pluginSrc = fetchFromGitHub {
-    owner = "itsthisjustin";
-    repo = "tauri-plugin-system-components";
-    rev = "1dec0c9b16b5168f6e9705e23ee92e8d305307c6";
-    hash = "sha256-cEMOAAMcs+6fS5/0Vp0EaurudRd8xjBJkLWh83ew9Ys=";
-  };
-
   pnpm = pnpm_11;
 
   tauri = stdenv.mkDerivation {
     pname = "tauri-plugin-system-components";
     version = "git";
-    src = pluginSrc;
+    src =  fetchFromGitHub {
+      owner = "itsthisjustin";
+      repo = "tauri-plugin-system-components";
+      rev = "1dec0c9b16b5168f6e9705e23ee92e8d305307c6";
+      hash = "sha256-cEMOAAMcs+6fS5/0Vp0EaurudRd8xjBJkLWh83ew9Ys=";
+    };
 
     pnpmDeps = fetchPnpmDeps {
       pname = "tauri-plugin-system-components";
