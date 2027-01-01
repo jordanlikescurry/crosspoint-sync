@@ -43,12 +43,8 @@ let
     version = "git";
     src = ../app;
 
-    
     npmDeps = importNpmLock {
       npmRoot = ../app;
-      packageSourceOverrides = {
-        "node_modules/@sosweetham/tauri-plugin-system-components-api" = tauri.src;
-      };
     };
 
     npmConfigHook = importNpmLock.npmConfigHook;
